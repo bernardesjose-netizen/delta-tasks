@@ -315,7 +315,7 @@ export function galo(alvo, { nivel, aoTerminar }) {
       titulo = 'Desta vez ganhou o computador';
       contar('galo', 'perdidos');
       som.quase();
-      j.avisoFinal(`${consolo()} Para a próxima é que é!`);
+      j.avisoFinal(consolo());
       j.dizer('quase', `O computador ganhou a série por ${perdas} – ${ganhos}.`, true);
     }
     const r = registo('galo');
@@ -592,7 +592,7 @@ export function quatroEmLinha(alvo, { nivel, aoTerminar }) {
       titulo = 'Desta vez ganhou o computador';
       contar('4emlinha', 'perdidos');
       som.quase();
-      j.avisoFinal(`${consolo()} Para a próxima é que é!`);
+      j.avisoFinal(consolo());
       j.dizer('quase', 'O computador juntou 4 seguidas.', true);
     } else {
       estrelas = 2;

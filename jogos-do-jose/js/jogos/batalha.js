@@ -506,7 +506,7 @@ export function batalhaNaval(alvo, { nivel, aoTerminar }) {
       titulo = motivo === 'desistiu' ? 'Desistiu desta vez' : 'Desta vez ganhou o computador';
       contar('batalha', 'perdidos');
       som.quase();
-      j.avisoFinal(`${consolo()} Para a próxima é que é!`, motivo === 'desistiu' ? 1800 : FIM + 900);
+      j.avisoFinal(consolo(), motivo === 'desistiu' ? 1800 : FIM + 900);
       j.dizer('quase', motivo === 'desistiu'
         ? 'Desistiu. Veja onde estavam os barcos do computador.'
         : 'Ganhou o computador. Veja onde estavam os barcos dele.', true);
@@ -517,8 +517,7 @@ export function batalhaNaval(alvo, { nivel, aoTerminar }) {
       titulo,
       numeros: [
         { valor: `${deleMar.afundados} de ${total}`, rotulo: 'barcos que afundou' },
-        { valor: String(tiros), rotulo: tiros === 1 ? 'tiro' : 'tiros' },
-        { valor: `${pontaria}%`, rotulo: 'pontaria (tiros certeiros)' },
+        { valor: String(tiros), rotulo: `${tiros === 1 ? 'tiro' : 'tiros'} (${pontaria}% certeiros)` },
         { valor: `${r.ganhos} – ${r.perdidos}`, rotulo: 'vitórias suas – do computador' },
       ],
       recorde: Boolean(rec && rec.bateu && !rec.primeiro),
