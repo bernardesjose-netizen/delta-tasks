@@ -1,5 +1,5 @@
 // Gerado por ferramentas/gerar-lista.mjs — não editar à mão.
-self.VERSAO = 'jogos-do-jose-f2-1566a77d64';
+self.VERSAO = 'jogos-do-jose-f2-78d35a6251';
 self.FICHEIROS = [
  "./",
  "./css/estilo.css",
@@ -1275,6 +1275,7 @@ self.FICHEIROS = [
  "./js/dados/textos.js",
  "./js/grafico.js",
  "./js/jogos/acao.js",
+ "./js/jogos/batalha.js",
  "./js/jogos/blocos.js",
  "./js/jogos/cartas.js",
  "./js/jogos/cerebro.js",
