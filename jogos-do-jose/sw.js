@@ -1,4 +1,4 @@
-// Versão publicada: jogos-do-jose-f2-78d35a6251
+// Versão publicada: jogos-do-jose-f2-12d44b566e
 // Guarda os jogos (e as fotografias) no aparelho para funcionarem mesmo sem internet.
 // Pensado para telemóveis fracos: nunca bloqueia a página, descarrega aos poucos e, nas
 // atualizações, reaproveita as fotografias que já estão guardadas (da mesma geração).

@@ -1,5 +1,5 @@
 // Gerado por ferramentas/gerar-lista.mjs — não editar à mão.
-self.VERSAO = 'jogos-do-jose-f2-78d35a6251';
+self.VERSAO = 'jogos-do-jose-f2-12d44b566e';
 self.FICHEIROS = [
  "./",
  "./css/estilo.css",
