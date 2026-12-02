@@ -1,4 +1,4 @@
-// Jogos de tabuleiro contra o computador: Jogo do Galo, 4 em Linha e Damas.
+// Jogos de tabuleiro contra o computador: Jogo do Galo, 4 em Linha e Damas (a Batalha Naval está em batalha.js).
 // Tudo desenhado com CSS e SVG (sem imagens). O computador espera cerca de 0,6 s antes de jogar,
 // para a pessoa ver o que acontece, e nunca passa de ~0,25 s a calcular, mesmo num telemóvel fraco
 // (se o tempo acabar, usa a última profundidade de pesquisa que conseguiu completar).
@@ -1078,3 +1078,6 @@ export function damas(alvo, { nivel, aoTerminar, posicao }) {
   suaVez(jogadasDamas(tab, 1));
   return () => j.fechar();
 }
+
+// Partes comuns que a Batalha Naval (batalha.js) também usa.
+export { preparar, espaco, registo, contar, FIM, SUA_VEZ, modoLeveAtivo };

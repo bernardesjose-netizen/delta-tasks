@@ -57,6 +57,7 @@ const desenhos = nome => () => import('./jogos/desenhos.js').then(m => m[nome]);
 const treinoJ = nome => () => import('./jogos/treino.js').then(m => m[nome]);
 const desafios = nome => () => import('./jogos/desafios.js').then(m => m[nome]);
 const tabuleiro = nome => () => import('./jogos/tabuleiro.js').then(m => m[nome]);
+const batalha = nome => () => import('./jogos/batalha.js').then(m => m[nome]);
 const acao = nome => () => import('./jogos/acao.js').then(m => m[nome]);
 const logica = nome => () => import('./jogos/logica.js').then(m => m[nome]);
 
@@ -271,6 +272,13 @@ const JOGOS = {
     ajuda: 'Toque numa peça branca e depois na casa de destino. Comer é obrigatório, e quem chega ao fundo do tabuleiro ganha uma dama.',
     niveis: ['O computador faz jogadas ao acaso.', 'O computador come sempre que pode e protege as peças.', 'O computador pensa 3 jogadas à frente.', 'O computador pensa 5 jogadas à frente.'],
     carregar: tabuleiro('damas'),
+  },
+  batalha: {
+    seccao: 'cartas', grupo: 'tabuleiro', nome: 'Batalha Naval', icone: '🚢', cor: '#1b5e9e',
+    desc: 'Descubra e afunde os barcos escondidos do computador antes que ele afunde os seus.',
+    ajuda: 'Toque numa casa do mar do computador para disparar. Quem acerta, volta a disparar. Os barcos nunca se tocam: quando um vai ao fundo, as casas à volta ficam marcadas como água.',
+    niveis: ['Mar pequeno (6×6) com 3 barcos. O computador dispara ao acaso.', 'Mar 8×8 com 4 barcos. Quando acerta, o computador procura à volta.', 'Mar 8×8 com 5 barcos. O computador procura com método.', 'Mar 10×10 com 5 barcos, como no jogo clássico. O computador calcula onde é mais provável estarem os barcos.'],
+    carregar: batalha('batalhaNaval'),
   },
   forca: {
     seccao: 'cabeca', grupo: 'palavras', nome: 'Jogo da Forca', icone: '🌼', cor: '#c2337a',
@@ -509,7 +517,7 @@ function inicio() {
     el('div', { class: 'menu-principal' },
       botaoMenu('laranja destaque', '☀️', 'Treino do Dia', feito ? 'Já está feito! Pode repetir se quiser.' : '4 exercícios rápidos, diferentes todos os dias.', '#/treino', feito ? '✅' : null),
       botaoMenu('azul', '🎯', 'Teste do Cérebro', ultimoTeste() ? `Da última vez: ${ultimoTeste().idade} anos. Consegue melhorar?` : 'Que idade tem o seu cérebro? 3 exercícios rápidos.', '#/teste'),
-      botaoMenu('verde', '🃏', 'Cartas e Tabuleiro', 'Paciência, dominó, jogo do galo, 4 em linha, damas e mais.', '#/cartas'),
+      botaoMenu('verde', '🃏', 'Cartas e Tabuleiro', 'Paciência, dominó, jogo do galo, 4 em linha, damas, batalha naval e mais.', '#/cartas'),
       botaoMenu('laranja', '🎮', 'Jogos Simples', 'Frutas em linha, ténis de mesa, cobra e arrumar peças.', '#/simples'),
       botaoMenu('foto', '📷', 'Fotografias de Portugal', 'Memória, puzzles e adivinhas com fotografias.', '#/fotos'),
       botaoMenu('azul', '💡', 'Treino do Cérebro', 'Cultura geral, palavras cruzadas, sudoku, sopa de letras, contas, leitura…', '#/cabeca'),
@@ -965,9 +973,10 @@ function progresso() {
           el('td', {}, `Paciência · ${NIVEIS[n].nome}`),
           el('td', {}, `${dados.pac.ganhos[n] || 0} ${dados.pac.ganhos[n] === 1 ? 'vitória' : 'vitórias'} em ${dados.pac.jogados[n] || 0} ${dados.pac.jogados[n] === 1 ? 'jogo' : 'jogos'}`))),
         el('tr', {}, el('td', {}, 'Dominó'), el('td', {}, dados.domino ? `${dados.domino.ganhos} ${dados.domino.ganhos === 1 ? 'vitória' : 'vitórias'} · ${dados.domino.perdidos} ${dados.domino.perdidos === 1 ? 'derrota' : 'derrotas'}` : 'ainda por jogar')),
-        [['galo', 'Jogo do Galo'], ['4emlinha', '4 em Linha'], ['damas', 'Damas']].filter(([k]) => dados.tabuleiro && dados.tabuleiro[k]).map(([k, nome]) => {
+        [['galo', 'Jogo do Galo'], ['4emlinha', '4 em Linha'], ['damas', 'Damas'], ['batalha', 'Batalha Naval']].filter(([k]) => dados.tabuleiro && dados.tabuleiro[k]).map(([k, nome]) => {
           const r = dados.tabuleiro[k];
-          return el('tr', {}, el('td', {}, nome), el('td', {}, `${r.ganhos} ${r.ganhos === 1 ? 'vitória' : 'vitórias'} · ${r.empates} ${r.empates === 1 ? 'empate' : 'empates'} · ${r.perdidos} ${r.perdidos === 1 ? 'derrota' : 'derrotas'}`));
+          const empates = k === 'batalha' ? '' : ` · ${r.empates} ${r.empates === 1 ? 'empate' : 'empates'}`; // na Batalha Naval não há empates
+          return el('tr', {}, el('td', {}, nome), el('td', {}, `${r.ganhos} ${r.ganhos === 1 ? 'vitória' : 'vitórias'}${empates} · ${r.perdidos} ${r.perdidos === 1 ? 'derrota' : 'derrotas'}`));
         })))),
     el('div', { class: 'painel' },
       el('h3', {}, '🎲 Jogos'),
